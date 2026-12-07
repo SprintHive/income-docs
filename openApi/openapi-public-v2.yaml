@@ -697,6 +697,28 @@ paths:
           description: default response
         '404':
           $ref: '#/components/responses/IncomeVerificationNotFound'
+        '409':
+          description: >-
+            The income verification has already completed, so income can
+            no longer be manually captured. The `errors` list contains the
+            current `status` and `subStatus` of the income verification, with
+            the value in `errorCode`.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExceptionMessage'
+              examples:
+                incomeVerificationComplete:
+                  summary: The income verification has already completed
+                  value:
+                    error:
+                      errorType: income-verification-complete
+                      httpCode: 409
+                      errors:
+                        - field: status
+                          errorCode: SUCCESS
+                        - field: subStatus
+                          errorCode: HIGH_INCOME_CONFIDENCE
         '410':
           $ref: '#/components/responses/IncomeVerificationGone'
       security:
